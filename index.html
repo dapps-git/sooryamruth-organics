@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sooryamruth Organics</title>
+<meta name="description" content="Sooryamruth Organics. Natural herbal and wellness products. WhatsApp, call, get directions or visit our website.">
+<meta name="theme-color" content="#f3e6d3">
+<meta property="og:title" content="Sooryamruth Organics">
+<meta property="og:description" content="Awaken your body with nature's healing touch">
+<meta property="og:image" content="assets/og.jpg">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "DM Sans"; src: url(assets/dm-sans.woff2) format("woff2"); font-weight: 100 1000; font-display: swap; }
+@font-face { font-family: "Cormorant"; src: url(assets/cormorant-italic.woff2) format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
+
+/* Colours, all taken from the logo */
+:root {
+  --page: #f0e1cc;
+  --card: #fdf8f0;
+  --sand: #f4e8d7;
+  --line: #e3d0b5;
+  --brown: #34190c;
+  --brown-2: #4b2714;
+  --muted: #7d5b43;
+  --gold: #bf8436;
+  --gold-soft: #edc98a;
+  --leaf: #66744a;
+  --ease: cubic-bezier(.2,.8,.2,1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  min-height: 100vh; min-height: 100dvh;
+  display: grid; place-items: center;
+  padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
+  font-family: "DM Sans", system-ui, sans-serif; color: var(--brown);
+  background: var(--page); overflow-x: hidden;
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+}
+a { color: inherit; text-decoration: none; }
+svg { display: block; flex-shrink: 0; }
+a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* Leaves drifting behind the card and across the brown panel */
+.drift { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+body > .drift { position: fixed; }
+.drift svg { position: absolute; top: -40px; left: var(--x); width: var(--s); fill: var(--leaf); opacity: 0; animation: fall var(--t) linear var(--d) infinite; }
+@keyframes fall {
+  0% { transform: translate(0,0) rotate(0); opacity: 0; }
+  12% { opacity: var(--o); }
+  50% { transform: translate(34px,50vh) rotate(150deg); }
+  88% { opacity: var(--o); }
+  100% { transform: translate(-16px,104vh) rotate(320deg); opacity: 0; }
+}
+
+.card {
+  position: relative; width: 100%; max-width: 420px; padding: 14px;
+  background: var(--card); border-radius: 34px;
+  box-shadow: 0 30px 60px -34px rgba(75,39,20,.55);
+}
+
+/* Logo panel */
+.hero {
+  position: relative; overflow: hidden; text-align: center;
+  padding: 14px 14px 20px; border-radius: 24px;
+  background: var(--brown); color: var(--gold-soft);
+}
+.logo { position: relative; aspect-ratio: 1; border-radius: 14px; overflow: hidden; }
+.logo img { display: block; width: 100%; height: 100%; animation: settle 1.8s var(--ease) both; }
+@keyframes settle { from { transform: scale(1.07); } }
+.glint { position: absolute; inset: 0; -webkit-mask: var(--m) center/100% 100% no-repeat; mask: var(--m) center/100% 100% no-repeat; opacity: 0; animation: show 1s 1.6s forwards; }
+.glint::before { content: ""; position: absolute; }
+/* light travelling round the gold ring */
+.ring { --m: url(assets/mask-ring.webp); }
+.ring::before { inset: -25%; background: conic-gradient(transparent 0 70%, #fff3d4 84%, transparent 94%); animation: turn 9s linear infinite; }
+/* sunrise passing through the emblem's leaves */
+.sun { --m: url(assets/mask-emblem.webp); }
+.sun::before { width: 60%; height: 60%; left: 19.8%; top: 7%; background: conic-gradient(from 250deg, transparent 0, #d9942f 9%, transparent 20%); animation: turn 6s ease-in-out infinite; }
+@keyframes turn { to { transform: rotate(1turn); } }
+@keyframes show { to { opacity: 1; } }
+
+.name { position: relative; margin-top: 16px; font: italic 600 29px/1.1 "Cormorant", Georgia, serif; color: #f8e8cd; }
+.pill {
+  position: relative; display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 7px 15px;
+  border: 1px solid rgba(237,201,138,.35); border-radius: 99px; background: rgba(237,201,138,.1);
+  font-size: 12.5px; font-weight: 600; color: #f8e8cd;
+}
+.pill svg { width: 15px; fill: var(--gold-soft); }
+
+/* Actions */
+.body { display: grid; gap: 12px; padding: 14px 6px 8px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btn {
+  position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 9px;
+  height: 52px; border-radius: 18px; font-size: 15px; font-weight: 700;
+  border: 1.5px solid var(--brown); transition: transform .25s var(--ease), background .25s;
+}
+.btn svg { width: 19px; }
+.fill { background: var(--brown); color: #fdf3e2; box-shadow: 0 12px 20px -14px var(--brown); }
+.fill::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 42%, rgba(237,201,138,.38) 50%, transparent 58%); transform: translateX(-100%); animation: sweep 6s 2.4s ease-in-out infinite; }
+@keyframes sweep { 30%, 100% { transform: translateX(100%); } }
+
+.list { border: 1px solid var(--line); border-radius: 20px; background: var(--sand); overflow: hidden; }
+.item { display: flex; align-items: center; gap: 12px; padding: 9px 14px; transition: background .25s; }
+.item + .item { border-top: 1px solid var(--line); }
+.ic { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--card); border: 1px solid var(--line); flex-shrink: 0; }
+.ic svg { width: 18px; }
+.lab { display: block; font-size: 12px; font-weight: 500; color: var(--muted); line-height: 1.35; }
+.val { display: block; font-size: 15px; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+
+.tile { display: flex; align-items: center; gap: 10px; padding: 11px; border: 1px solid var(--line); border-radius: 20px; transition: transform .25s var(--ease), background .25s; }
+.tile .ic { background: var(--brown); border: 0; color: var(--gold-soft); }
+
+.social { display: flex; justify-content: space-between; max-width: 300px; width: 100%; margin: 2px auto; }
+.social a { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--sand); border: 1px solid var(--line); transition: transform .25s var(--ease), background .25s; }
+.social svg { width: 21px; }
+
+.foot { text-align: center; font-size: 12px; color: var(--muted); }
+.sprig { display: flex; align-items: center; gap: 12px; margin: 4px 0 10px; }
+.sprig::before, .sprig::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.sprig svg { width: 24px; fill: var(--gold); transform-origin: 50% 100%; animation: sway 4s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+.foot a { display: inline-block; padding: 6px; font-weight: 700; color: var(--brown); }
+
+@media (hover: hover) {
+  .btn:hover, .tile:hover, .social a:hover { transform: translateY(-3px); }
+  .item:hover, .tile:hover { background: #efdfc7; }
+}
+.btn:active, .tile:active, .social a:active { transform: scale(.96); }
+
+/* Entrance, one block after another */
+.card { animation: rise .8s var(--ease) both; }
+.body > * { animation: rise .7s var(--ease) both; animation-delay: calc(.25s + var(--i) * .08s); }
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } }
+
+@media (max-width: 359px) {
+  .name { font-size: 25px; } .pill { font-size: 11px; padding: 6px 10px; } .lab { white-space: nowrap; } .foot { font-size: 11px; }
+  .tile { padding: 9px 7px; gap: 7px; } .tile .ic { width: 32px; height: 32px; } .val { font-size: 14px; }
+}
+/* Wide screens: logo on the left, details on the right */
+@media (min-width: 900px) {
+  .card { display: grid; grid-template-columns: 470px 1fr; gap: 18px; max-width: 930px; padding: 18px; }
+  .hero { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .logo { width: 100%; } .name { font-size: 34px; }
+  .body { align-content: center; gap: 14px; padding: 6px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="leaf" viewBox="0 0 24 24"><path d="M12 1c6 6 7 14 0 22C5 15 6 7 12 1z"/></symbol>
+  <symbol id="sprig" viewBox="0 0 24 16"><path d="M11.700 15C11 7 7 2 0 1c.5 7 4 11 10.500 11.500zM12.300 15C13 7 17 2 24 1c-.5 7-4 11-10.500 11.500z"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.470 14.380c-.3-.15-1.760-.87-2.030-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.160-.17.2-.35.22-.64.08-.3-.15-1.260-.46-2.390-1.480-.88-.79-1.480-1.760-1.650-2.060-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.610-.91-2.210-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.040 1.020-1.040 2.480s1.070 2.880 1.210 3.070c.15.2 2.100 3.200 5.080 4.490.71.31 1.260.49 1.690.63.71.23 1.360.2 1.870.12.57-.09 1.760-.72 2.010-1.410.25-.7.25-1.290.17-1.410-.07-.13-.27-.2-.57-.35M12.050 21.780h-.01a9.870 9.870 0 0 1-5.030-1.380l-.36-.21-3.740.98 1-3.650-.24-.37a9.860 9.860 0 0 1-1.510-5.260c0-5.450 4.440-9.880 9.890-9.880a9.830 9.830 0 0 1 9.880 9.890c0 5.450-4.430 9.880-9.880 9.880m8.410-18.300A11.810 11.810 0 0 0 12.050 0C5.500 0 .16 5.340.16 11.890c0 2.100.55 4.140 1.590 5.950L.06 24l6.300-1.650a11.880 11.880 0 0 0 5.680 1.450h.01c6.550 0 11.890-5.340 11.890-11.890a11.820 11.820 0 0 0-3.480-8.410"/></symbol>
+  <symbol id="call" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M22 16.900v3a2 2 0 0 1-2.200 2 19.800 19.800 0 0 1-8.600-3.100 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8.100 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"/></symbol>
+  <symbol id="ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5.500"/><circle cx="12" cy="12" r="4.300"/></g><circle cx="17.500" cy="6.500" r="1.300" fill="currentColor"/></symbol>
+  <symbol id="fb" viewBox="0 0 24 24"><path fill="currentColor" d="M14 13.500h2.700l1-4H14v-2c0-1.100.3-2 2-2h1.800V2.100C17.400 2 16.200 2 15 2c-2.900 0-5 1.700-5 4.900v2.600H7v4h3V22h4z"/></symbol>
+  <symbol id="web" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.900"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c5.300 5.500 5.300 14.500 0 20M12 2c-5.300 5.500-5.300 14.500 0 20"/></g></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></g></symbol>
+  <symbol id="goog" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3.600" d="M19 6.400A9 9 0 1 0 21 12h-8.500"/></symbol>
+  <symbol id="add" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M19 8v6M22 11h-6"/><circle cx="9" cy="7" r="4"/></g></symbol>
+</svg>
+
+<div class="drift" aria-hidden="true">
+  <svg style="--x:3%;--s:20px;--t:19s;--d:-3s;--o:.35" viewBox="0 0 24 24"><use href="#leaf"/></svg>
+  <svg style="--x:17%;--s:13px;--t:24s;--d:-15s;--o:.3" viewBox="0 0 24 24"><use href="#leaf"/></svg>
+  <svg style="--x:80%;--s:15px;--t:22s;--d:-8s;--o:.3" viewBox="0 0 24 24"><use href="#leaf"/></svg>
+  <svg style="--x:93%;--s:22px;--t:18s;--d:-12s;--o:.35" viewBox="0 0 24 24"><use href="#leaf"/></svg>
+</div>
+
+<main class="card">
+  <header class="hero">
+    <div class="logo">
+      <img src="assets/logo.webp" width="1000" height="1000" alt="Sooryamruth logo: Awaken your body with nature's healing touch">
+      <span class="glint ring"></span><span class="glint sun"></span>
+    </div>
+    <h1 class="name">Sooryamruth Organics</h1>
+    <p class="pill"><svg viewBox="0 0 24 16"><use href="#sprig"/></svg>Natural Herbal &amp; Wellness Products</p>
+  </header>
+
+  <section class="body" aria-label="Contact and links">
+    <div class="two" style="--i:0">
+      <a class="btn fill" href="https://wa.me/918089139481" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#wa"/></svg>WhatsApp</a>
+      <a class="btn" href="tel:+918921212847"><svg viewBox="0 0 24 24"><use href="#call"/></svg>Call Now</a>
+    </div>
+
+    <div class="list" style="--i:1">
+      <a class="item" href="tel:+918921212847"><span class="ic"><svg viewBox="0 0 24 24"><use href="#call"/></svg></span><span><span class="lab">Phone</span><span class="val">+91 89212 12847</span></span></a>
+      <a class="item" href="https://wa.me/918089139481" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><use href="#wa"/></svg></span><span><span class="lab">WhatsApp</span><span class="val">+91 80891 39481</span></span></a>
+      <a class="item" href="https://www.instagram.com/sooryamruth_organics" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><use href="#ig"/></svg></span><span><span class="lab">Instagram</span><span class="val">@sooryamruth_organics</span></span></a>
+    </div>
+
+    <div class="two" style="--i:2">
+      <a class="tile" href="https://maps.app.goo.gl/jAV2k49jgiuwJFsS8" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><use href="#pin"/></svg></span><span><span class="lab">Visit us</span><span class="val">Directions</span></span></a>
+      <a class="tile" href="https://search.google.com/local/writereview?placeid=ChIJbedyEgDxpzsR2SsC1YybEpM" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><use href="#goog"/></svg></span><span><span class="lab">Rate us on</span><span class="val">Google</span></span></a>
+    </div>
+
+    <nav class="social" style="--i:3" aria-label="Social links">
+      <a href="https://wa.me/918089139481" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><use href="#wa"/></svg></a>
+      <a href="https://www.facebook.com/sooryamruth" target="_blank" rel="noopener" aria-label="Facebook" style="color:#1467d8"><svg viewBox="0 0 24 24"><use href="#fb"/></svg></a>
+      <a href="https://www.instagram.com/sooryamruth_organics" target="_blank" rel="noopener" aria-label="Instagram" style="color:#cf2e78"><svg viewBox="0 0 24 24"><use href="#ig"/></svg></a>
+      <a href="https://www.sooryamruth.com" target="_blank" rel="noopener" aria-label="Website"><svg viewBox="0 0 24 24"><use href="#web"/></svg></a>
+      <a href="https://maps.app.goo.gl/jAV2k49jgiuwJFsS8" target="_blank" rel="noopener" aria-label="Location on Google Maps"><svg viewBox="0 0 24 24"><use href="#pin"/></svg></a>
+    </nav>
+
+    <a class="btn fill" style="--i:4" href="sooryamruth-organics.vcf" download="Sooryamruth Organics.vcf"><svg viewBox="0 0 24 24"><use href="#add"/></svg>Save to Contacts</a>
+
+    <footer class="foot" style="--i:5">
+      <div class="sprig"><svg viewBox="0 0 24 16"><use href="#sprig"/></svg></div>
+      <p>© <span id="year">2026</span> Sooryamruth Organics. All rights reserved.</p>
+      <a href="https://www.sooryamruth.com" target="_blank" rel="noopener">sooryamruth.com</a>
+    </footer>
+  </section>
+</main>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
