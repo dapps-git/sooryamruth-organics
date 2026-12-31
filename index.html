@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sooryamruth Organics</title>
-<meta name="description" content="Sooryamruth Organics. Natural herbal and wellness products. WhatsApp, call, get directions or visit our website.">
+<meta name="description" content="Sooryamruth Organics. Natural herbal cosmetics and wellness products. WhatsApp, call, get directions or visit our website.">
 <meta name="theme-color" content="#f3e6d3">
 <meta property="og:title" content="Sooryamruth Organics">
 <meta property="og:description" content="Awaken your body with nature's healing touch">
-<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image" content="https://sooryamruth-organics.vercel.app/assets/og.jpg">
+<meta property="og:url" content="https://sooryamruth-organics.vercel.app/">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -83,9 +84,9 @@ body > .drift { position: fixed; }
 
 .name { position: relative; margin-top: 16px; font: italic 600 29px/1.1 "Cormorant", Georgia, serif; color: #f8e8cd; }
 .pill {
-  position: relative; display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 7px 15px;
+  position: relative; display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 7px 12px;
   border: 1px solid rgba(237,201,138,.35); border-radius: 99px; background: rgba(237,201,138,.1);
-  font-size: 12.5px; font-weight: 600; color: #f8e8cd;
+  font-size: 12px; font-weight: 600; color: #f8e8cd; text-wrap: balance;
 }
 .pill svg { width: 15px; fill: var(--gold-soft); }
 
@@ -135,8 +136,11 @@ body > .drift { position: fixed; }
 .body > * { animation: rise .7s var(--ease) both; animation-delay: calc(.25s + var(--i) * .08s); }
 @keyframes rise { from { opacity: 0; transform: translateY(22px); } }
 
+@media (max-width: 409px) { .pill { font-size: 11.4px; padding: 7px 9px; gap: 6px; } }
+@media (max-width: 389px) { .pill { font-size: 11px; } }
+@media (max-width: 374px) { .pill svg { display: none; } }
 @media (max-width: 359px) {
-  .name { font-size: 25px; } .pill { font-size: 11px; padding: 6px 10px; } .lab { white-space: nowrap; } .foot { font-size: 11px; }
+  .name { font-size: 25px; } .pill { padding: 7px 22px; } .lab { white-space: nowrap; } .foot { font-size: 11px; }
   .tile { padding: 9px 7px; gap: 7px; } .tile .ic { width: 32px; height: 32px; } .val { font-size: 14px; }
 }
 /* Wide screens: logo on the left, details on the right */
@@ -179,7 +183,7 @@ body > .drift { position: fixed; }
       <span class="glint ring"></span><span class="glint sun"></span>
     </div>
     <h1 class="name">Sooryamruth Organics</h1>
-    <p class="pill"><svg viewBox="0 0 24 16"><use href="#sprig"/></svg>Natural Herbal &amp; Wellness Products</p>
+    <p class="pill"><svg viewBox="0 0 24 16"><use href="#sprig"/></svg>Natural Herbal Cosmetics &amp; Wellness Products</p>
   </header>
 
   <section class="body" aria-label="Contact and links">
